@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200831-1E87-geisser-2021-squares-prefix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite sequence $a=(a_1,\\ldots,a_\\ell)$ of nonnegative integers, let $N(a)$ be the decimal integer formed by writing a $4$ followed by $a_i$ copies of $9$ for each entry $a_i$ in order, then appending a single $5$.\n\nThe conjecture asserts that for every such sequence with $\\ell\\ge 2$, if every decimal digit of $N(a)^2$ belongs to $\\{0,2,5\\}$, then every decimal digit of $N(a_1,\\ldots,a_{\\ell-1})^2$ belongs to $\\{0,2,5\\}$.",
+          "title": "Geißer et al., Squares with three digits, Conjecture 1 (prefix closure)",
+          "value": "Prefix closure would let an enumeration discard all extensions of a sequence as soon as its encoded square fails the digit test."
+        },
+        "zh": {
+          "statement": "给定非负整数的有限序列 $a=(a_1,\\ldots,a_\\ell)$，按顺序把每个 $a_i$ 写成一个 $4$ 后接 $a_i$ 个 $9$ 的数码块，拼接所有数码块，再在末尾添上一个 $5$，所得十进制整数记为 $N(a)$。\n\n猜想断言，对每个满足 $\\ell\\ge 2$ 的此类序列，若 $N(a)^2$ 的每个十进制数码都属于 $\\{0,2,5\\}$，则 $N(a_1,\\ldots,a_{\\ell-1})^2$ 的每个十进制数码也都属于 $\\{0,2,5\\}$。",
+          "title": "Geißer 等《三数字平方数》猜想 1（前缀封闭性）",
+          "value": "如果前缀封闭性成立，枚举时只要发现某个序列的编码平方未通过数码检验，就可以剪去该序列的全部延伸。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Geißer",
+          "Theresa Körner",
+          "Sascha Kurz",
+          "Anne Zahn"
+        ],
+        "locator": "§3.3, Conjecture 1, printed p. 26. The sequence notation and the solution condition are on printed p. 25.",
+        "path": "README.md",
+        "prior_credit": "Geißer, Körner, Kurz, and Zahn pose Conjecture 1 in the cited preprint. TrureTuring supplies a Lean refutation of the full implication in D5.S1.Digit.SquaresThreeDigitsPrefixRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The encoded square of the fifteen-entry list uses only the allowed digits, and the shortened list encodes an integer whose square contains the digit 1.",
+        "revision": "b2a005fac9322890d298811b7897da434180b7c0",
+        "sha256": "52838f664d65637cbd81398253341714f99e8b52a80e4ef2e1df00235ffd0d6e"
+      },
+      "state": "preparing",
+      "target_digest": "e2e4b4633040c32926860e5beea4a5257a5f671a9ef5f567daf65b66aabcc3fe"
+    }
+  }
 }
