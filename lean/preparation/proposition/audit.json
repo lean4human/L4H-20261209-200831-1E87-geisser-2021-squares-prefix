@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero entry makes List.replicate 0 9 empty and leaves a one-digit block 4. Any encoded word ends in 5.",
+      "clause": "ordered-decimal-encoding",
+      "conclusion": "GeisserSquaresPrefix.encode returns the base-ten integer represented by these ordered blocks and the final 5, as in the shorthand on p. 25.",
+      "definitions": "The most-significant-first flatMap concatenates a leading 4 and a copies of 9 for each run, then appends exactly one 5. Reversing this word supplies Nat.ofDigits with least-significant-first digits.",
+      "dependencies": "List.flatMap and List.replicate construct the digit word. Nat.ofDigits from the imported Mathlib module interprets the reversed word in base ten.",
+      "hypotheses": "All entries are nonnegative naturals. The encoding itself is total, while the use of the encoding in Conjecture 1 is guarded by the length bound.",
+      "nonvacuity": "The paper displays the sequence with entries 0 and 1. Its encoding 4495 illustrates both the one-digit and repeated-nine blocks.",
+      "quantifiers": "The encoding is defined on every finite natural-number list. Each entry independently selects the length of its run of nines.",
+      "scope_and_credit": "This is the literal decimal shorthand of Geißer, Körner, Kurz, and Zahn on p. 25. The base-B examples following Equation (28) are a separate extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero may occur in the first or last block. A last zero entry is removed with its full one-digit block when dropLast shortens the list.",
+      "clause": "zero-run",
+      "conclusion": "An entry equal to zero contributes a real 4 to the encoding at its own position.",
+      "definitions": "Replicating 9 zero times yields the empty list, and prefixing 4 forms a block consisting of the single digit 4.",
+      "dependencies": "The base definition uses the natural-number input to List.replicate and then list cons for the block-leading 4.",
+      "hypotheses": "The nonnegativity on p. 25 includes zero. The conjecture constrains the length of the whole sequence and the digits of its full square.",
+      "nonvacuity": "The textual solutions with lists starting in zero include the length-two list with entries 0 and 1 on pp. 25–26.",
+      "quantifiers": "Each natural-number entry may be zero in any position of an otherwise arbitrary finite sequence.",
+      "scope_and_credit": "The authors specify nonnegative primed entries. The positive unprimed parameters in Equation (24) describe another representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length exactly two the retained list has one entry. Lists of length zero or one cannot satisfy the length guard.",
+      "clause": "universal-length-guard",
+      "conclusion": "Every allowed length and entry choice is subject to the one-step prefix implication of Conjecture 1.",
+      "definitions": "List.length counts the source sequence entries, each of which is an entire decimal block specification.",
+      "dependencies": "Only the natural-number order and List.length determine the length guard. The defining operations take their usual finite-list inputs.",
+      "hypotheses": "The first implication assumes a length of at least two. The following implication takes the solution test on the full list as its antecedent.",
+      "nonvacuity": "The length-two solution with entries 0 and 1 is stated on pp. 25–26, so even the smallest length is meaningful.",
+      "quantifiers": "The leading forall ranges over all finite ordered lists of natural numbers. Neither list length nor any individual entry has an upper bound.",
+      "scope_and_credit": "Conjecture 1 on p. 26 is universally stated. The surrounding computation and small-length counts illustrate the conjecture without an upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subset relation allows any of the permitted digits to be absent. The encoding always terminates in 5 and supplies a positive input.",
+      "clause": "square-digit-membership",
+      "conclusion": "The condition is the paper’s D₁₀(N²) ⊆ {0, 2, 5}. The all-test is unchanged by the ordering of the extracted digits.",
+      "definitions": "Nat.digits 10 extracts base-ten digits of the natural-number square. The disjunction accepts exactly 0, 2, and 5 and all equalling true asserts inclusion.",
+      "dependencies": "Nat.digits is imported from Mathlib.Data.Nat.Digits.Defs. Boolean equality and disjunction implement the finite allowed set.",
+      "hypotheses": "For the full list the predicate is the solution premise. The input is the natural number encoded using the p. 25 decimal blocks.",
+      "nonvacuity": "The paper gives the single-entry solution 45 with square 2025, and the two-entry solution 4495 with square 20205025.",
+      "quantifiers": "For each encoded integer being tested the Boolean all requires membership for every digit of its square.",
+      "scope_and_credit": "The subset symbol on p. 25 is explicit for the sequence solution condition. Section 4 uses exact digit-set equality for the separate feasibility problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two entries the result concerns the singleton prefix. All earlier entries and their order are retained, including any zero entries.",
+      "clause": "one-step-prefix-implication",
+      "conclusion": "The identical GoodSquare test holds for the newly encoded shortened list, with the direction running from the whole list to its prefix.",
+      "definitions": "List.dropLast discards the final sequence entry. Applying encode again removes that entry’s entire block and places a new final 5 after the retained blocks.",
+      "dependencies": "The conclusion reuses the same encoding and digit predicate already matched to p. 25. The frozen target imports the digit definitions from Mathlib.",
+      "hypotheses": "The preceding length guard and the GoodSquare condition of the full encoding are the two conjunctive requirements expressed as nested implications.",
+      "nonvacuity": "The authors list the solution with entries 0 and 1 and its singleton prefix 0, which exhibit the length-two instance.",
+      "quantifiers": "For every list of length at least two the implication checks its unique prefix after deletion of exactly one final entry.",
+      "scope_and_credit": "Geißer, Körner, Kurz, and Zahn pose this implication in Conjecture 1. The pinned TrureTuring result supplies the negation of that full implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2eadb2dfa4e068e3eff6f1edc89fd77aaadf91da200dff1e3561fa27c2496976",
+  "repository": "lean4human/L4H-20261209-200831-1E87-geisser-2021-squares-prefix",
+  "reviewer_operation": "site-review-oq6FvAs1cWMdW_UEfH0R_W5mxoTTnXRR6N5HJAY116U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared arXiv:2112.00444v2 §3.3 pp. 25–26 with the frozen README and Target.lean. The five clauses cover the decimal word and its final digit, zero runs, the unbounded list domain and length guard, digit-set inclusion, and the full-to-prefix implication. The source asks for exactly this proposition. The pinned upstream claim has the same definitions and type, and its result proves the negation.",
+  "source_digest": "52838f664d65637cbd81398253341714f99e8b52a80e4ef2e1df00235ffd0d6e",
+  "target_id": "proposition"
+}
