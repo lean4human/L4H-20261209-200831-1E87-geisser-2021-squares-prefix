@@ -24,6 +24,30 @@
           "value": "如果前缀封闭性成立，枚举时只要发现某个序列的编码平方未通过数码检验，就可以剪去该序列的全部延伸。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero entry contributes a single 4. Length two leaves a single entry after shortening. In each encoding the fixed last digit 5 follows the retained blocks.",
+        "correspondence": {
+          "conclusion": "The ordered prefix obtained by removing exactly the final entry passes the same square-digit test after encoding it with a final 5.",
+          "correspondence": "The two concrete encodings are applied respectively to runs and runs.dropLast. The source implication has the full solution as its premise and the prefix solution as its conclusion.",
+          "definitions": "The source term a_i is the natural number of nines after a leading 4 in its block. GeisserSquaresPrefix.encode interprets the concatenated word with a final 5 as a decimal natural number. GoodSquare tests every square digit against {0, 2, 5}.",
+          "hypotheses": "The length is at least two, all entries are nonnegative, and all square digits of the full encoding belong to the allowed set.",
+          "reviewer": "site-review-oq6FvAs1cWMdW_UEfH0R_W5mxoTTnXRR6N5HJAY116U",
+          "scope": "The target is the complete decimal Conjecture 1 from §3.3. The paper’s general-base examples, classification and fixed-length counts are separate. The paper gives the conjecture and the pinned TrureTuring result gives its negation.",
+          "source_statement": "Page 25 introduces the primed block sequence and the subset digit test. Page 26, Conjecture 1, says a solution of length at least two implies that its one-entry-shorter prefix is also a solution."
+        },
+        "dependencies": "The target imports Mathlib.Data.Nat.Digits.Defs for Nat.ofDigits and Nat.digits. Its own encoding and predicate use finite-list operations and the digit test. The prior disproof is cited separately.",
+        "domains": "The entries are arbitrary natural numbers in a finite ordered list. Both encodings and their squares are natural numbers in base ten.",
+        "evidence": {
+          "audit_sha256": "0a2d5e7bbc253c476c030663b86208b670e6f390d1d0702dbda6d878cb000e44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2eadb2dfa4e068e3eff6f1edc89fd77aaadf91da200dff1e3561fa27c2496976"
+        },
+        "nonvacuity": "The source displays the length-two solution with entries 0 and 1, represented by 4495, whose square is 20205025. The singleton prefix with entry 0 is also a solution.",
+        "preparer": "site-publication-b2a005fac9322890d298811b7897da434180b7c0",
+        "reviewer": "site-review-oq6FvAs1cWMdW_UEfH0R_W5mxoTTnXRR6N5HJAY116U",
+        "source_sha256": "52838f664d65637cbd81398253341714f99e8b52a80e4ef2e1df00235ffd0d6e",
+        "target_digest": "e2e4b4633040c32926860e5beea4a5257a5f671a9ef5f567daf65b66aabcc3fe"
+      },
       "source": {
         "authors": [
           "Michael Geißer",
@@ -37,7 +61,7 @@
         "revision": "b2a005fac9322890d298811b7897da434180b7c0",
         "sha256": "52838f664d65637cbd81398253341714f99e8b52a80e4ef2e1df00235ffd0d6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2e4b4633040c32926860e5beea4a5257a5f671a9ef5f567daf65b66aabcc3fe"
     }
   }
